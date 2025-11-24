@@ -34,14 +34,14 @@ const AISearch: React.FC<AISearchProps> = ({ influencers }) => {
         <div className="p-8 md:p-12">
            <div className="flex items-center gap-3 mb-6">
              <Sparkles className="text-salon-gold" size={16} />
-             <span className="text-[10px] uppercase tracking-widest text-salon-gold font-bold">Salon Intelligence</span>
+             <span className="text-[10px] uppercase tracking-widest text-salon-gold font-bold">Salon Discovery</span>
            </div>
 
            <h3 className="text-3xl md:text-4xl font-serif italic text-white mb-4">
-            Find your <span className="text-salon-gold">muse</span>.
+            Find creators by <span className="text-salon-gold">niche, city, & price</span>.
            </h3>
            <p className="text-gray-500 mb-8 font-light text-sm tracking-wide max-w-xl">
-             Describe your ideal partner. Our neural engine matches brand ethos with creator authenticity.
+             Describe your ideal creator or campaign. Our system filters by location, followers, and engagement.
            </p>
 
            <form onSubmit={handleSearch} className="relative z-10">
@@ -51,7 +51,7 @@ const AISearch: React.FC<AISearchProps> = ({ influencers }) => {
                   type="text"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder="e.g. 'Luxury watch brand seeking minimalists in Tokyo'"
+                  placeholder="e.g. 'Skincare creators in Mumbai under ₹10k for Reels'"
                   className="w-full bg-transparent text-white text-lg py-4 pl-8 pr-16 focus:outline-none placeholder-gray-700 font-light"
                 />
                 <button 

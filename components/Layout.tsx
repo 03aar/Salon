@@ -43,22 +43,22 @@ const Layout: React.FC<LayoutProps> = ({ children, onNavigate, currentPage }) =>
             </div>
             <div className="hidden md:block w-px h-4 bg-salon-gold/50"></div>
             <div className="hidden md:block text-[10px] uppercase tracking-[0.2em] text-gray-500">
-              Est. 2024
+              India's UGC Market
             </div>
           </div>
 
           <div className="flex items-center gap-8">
             <button 
-              onClick={() => handleNav('platform')}
-              className={`hidden md:flex items-center space-x-2 text-xs font-bold tracking-[0.2em] uppercase transition-colors ${currentPage === 'platform' ? 'text-salon-gold' : 'hover:text-salon-gold'}`}
+              onClick={() => handleNav('creators-info')}
+              className={`hidden md:flex items-center space-x-2 text-xs font-bold tracking-[0.2em] uppercase transition-colors ${currentPage === 'creators-info' ? 'text-salon-gold' : 'hover:text-salon-gold'}`}
             >
-              <span>Platform</span>
+              <span>For Creators</span>
             </button>
              <button 
-              onClick={() => handleNav('manifesto')}
-              className={`hidden md:flex items-center space-x-2 text-xs font-bold tracking-[0.2em] uppercase transition-colors ${currentPage === 'manifesto' ? 'text-salon-gold' : 'hover:text-salon-gold'}`}
+              onClick={() => handleNav('brands-info')}
+              className={`hidden md:flex items-center space-x-2 text-xs font-bold tracking-[0.2em] uppercase transition-colors ${currentPage === 'brands-info' ? 'text-salon-gold' : 'hover:text-salon-gold'}`}
             >
-              <span>Manifesto</span>
+              <span>For Brands</span>
             </button>
             <button 
               onClick={() => setMenuOpen(!menuOpen)}
@@ -80,11 +80,11 @@ const Layout: React.FC<LayoutProps> = ({ children, onNavigate, currentPage }) =>
         <div className="container mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 h-full pb-20">
           <div className="flex flex-col justify-center space-y-6">
             {[
-              { label: 'Discovery', page: 'platform' },
-              { label: 'Analytics', page: 'platform' },
-              { label: 'Collaboration', page: 'platform' },
-              { label: 'Creators', page: 'creators' },
-              { label: 'The Firm', page: 'firm' }
+              { label: 'For Creators', page: 'creators-info' },
+              { label: 'For Brands', page: 'brands-info' },
+              { label: 'How It Works', page: 'home' }, // Scrolls to section in theory, or goes home
+              { label: 'Find Creators', page: 'directory' },
+              { label: 'FAQ', page: 'faq' }
             ].map((item, idx) => (
               <button 
                 key={item.label} 
@@ -99,16 +99,16 @@ const Layout: React.FC<LayoutProps> = ({ children, onNavigate, currentPage }) =>
           </div>
           <div className="flex flex-col justify-center md:items-start text-gray-500 space-y-8 border-t border-gray-900 pt-8 md:border-t-0 md:pt-0 md:pl-12 md:border-l border-white/5">
             <div className="space-y-3">
-              <h4 className="text-[10px] font-bold uppercase tracking-widest text-salon-gold mb-4">Global Offices</h4>
-              <p onClick={() => handleNav('contact')} className="hover:text-white transition-colors cursor-pointer text-sm">San Francisco</p>
-              <p onClick={() => handleNav('contact')} className="hover:text-white transition-colors cursor-pointer text-sm">New York</p>
-              <p onClick={() => handleNav('contact')} className="hover:text-white transition-colors cursor-pointer text-sm">Paris</p>
-              <p onClick={() => handleNav('contact')} className="hover:text-white transition-colors cursor-pointer text-sm">Tokyo</p>
+              <h4 className="text-[10px] font-bold uppercase tracking-widest text-salon-gold mb-4">Marketplaces</h4>
+              <p onClick={() => handleNav('directory')} className="hover:text-white transition-colors cursor-pointer text-sm">Mumbai</p>
+              <p onClick={() => handleNav('directory')} className="hover:text-white transition-colors cursor-pointer text-sm">Delhi NCR</p>
+              <p onClick={() => handleNav('directory')} className="hover:text-white transition-colors cursor-pointer text-sm">Bangalore</p>
+              <p onClick={() => handleNav('directory')} className="hover:text-white transition-colors cursor-pointer text-sm">Hyderabad</p>
             </div>
              <div className="space-y-4 pt-12">
                <p className="text-sm max-w-xs leading-relaxed font-light text-gray-400">
-                 The Golden Age of Influence. <br/>
-                 Where elite brands meet visionary creators.
+                 The First Open UGC Marketplace. <br/>
+                 Transparent rates. Direct connections.
                </p>
              </div>
           </div>
@@ -130,34 +130,34 @@ const Layout: React.FC<LayoutProps> = ({ children, onNavigate, currentPage }) =>
               </h2>
               <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6">
                  <button 
-                   onClick={() => handleNav('early-access')}
+                   onClick={() => handleNav('get-listed')}
                    className="px-8 py-4 bg-salon-gold text-black font-bold uppercase tracking-widest text-[10px] hover:bg-white transition-colors"
                  >
-                   Get Early Access
+                   Creators - Get Listed
                  </button>
                  <button 
-                   onClick={() => handleNav('docs')}
+                   onClick={() => handleNav('directory')}
                    className="text-[10px] font-bold uppercase tracking-widest border-b border-white/30 pb-1 hover:border-salon-gold hover:text-salon-gold transition-colors"
                  >
-                   View Documentation
+                   Brands - Start Browsing
                  </button>
               </div>
             </div>
             
             <div className="grid grid-cols-2 md:grid-cols-3 gap-12 md:gap-24">
               <div>
-                <h3 className="text-[10px] font-bold text-salon-gold uppercase tracking-widest mb-6">Platform</h3>
+                <h3 className="text-[10px] font-bold text-salon-gold uppercase tracking-widest mb-6">Marketplace</h3>
                 <ul className="space-y-4 text-gray-500 text-xs tracking-wide">
-                  <li><button onClick={() => handleNav('platform')} className="hover:text-white transition-colors block py-1">Discovery</button></li>
-                  <li><button onClick={() => handleNav('platform')} className="hover:text-white transition-colors block py-1">Analytics</button></li>
-                  <li><button onClick={() => handleNav('platform')} className="hover:text-white transition-colors block py-1">Workflow</button></li>
+                  <li><button onClick={() => handleNav('directory')} className="hover:text-white transition-colors block py-1">Search Creators</button></li>
+                  <li><button onClick={() => handleNav('brands-info')} className="hover:text-white transition-colors block py-1">For Brands</button></li>
+                  <li><button onClick={() => handleNav('creators-info')} className="hover:text-white transition-colors block py-1">For Creators</button></li>
                 </ul>
               </div>
               <div>
-                <h3 className="text-[10px] font-bold text-salon-gold uppercase tracking-widest mb-6">Company</h3>
+                <h3 className="text-[10px] font-bold text-salon-gold uppercase tracking-widest mb-6">Support</h3>
                 <ul className="space-y-4 text-gray-500 text-xs tracking-wide">
-                  <li><button onClick={() => handleNav('manifesto')} className="hover:text-white transition-colors block py-1">Manifesto</button></li>
-                  <li><button onClick={() => handleNav('careers')} className="hover:text-white transition-colors block py-1">Careers</button></li>
+                  <li><button onClick={() => handleNav('faq')} className="hover:text-white transition-colors block py-1">FAQ</button></li>
+                  <li><button onClick={() => handleNav('home')} className="hover:text-white transition-colors block py-1">How it Works</button></li>
                   <li><button onClick={() => handleNav('contact')} className="hover:text-white transition-colors block py-1">Contact</button></li>
                 </ul>
               </div>
@@ -167,12 +167,12 @@ const Layout: React.FC<LayoutProps> = ({ children, onNavigate, currentPage }) =>
           <div className="flex flex-col md:flex-row justify-between items-end border-t border-white/5 pt-8">
             <div className="flex items-center gap-2 mb-4 md:mb-0 opacity-40">
                <span className="font-serif italic font-bold text-lg">S</span>
-               <span className="font-bold text-[10px] tracking-widest uppercase">/ Unified Influence</span>
+               <span className="font-bold text-[10px] tracking-widest uppercase">/ India's Open UGC Market</span>
             </div>
             <div className="flex flex-col md:flex-row gap-4 md:gap-8 text-[10px] text-gray-600 uppercase tracking-widest">
-              <span>© 2024 Salon Technologies Inc.</span>
-              <button onClick={() => handleNav('docs')} className="hover:text-white transition-colors">Privacy</button>
-              <button onClick={() => handleNav('docs')} className="hover:text-white transition-colors">Terms</button>
+              <span>© 2025 Floral Inc.</span>
+              <button onClick={() => handleNav('faq')} className="hover:text-white transition-colors">Privacy</button>
+              <button onClick={() => handleNav('faq')} className="hover:text-white transition-colors">Terms</button>
             </div>
           </div>
         </div>
